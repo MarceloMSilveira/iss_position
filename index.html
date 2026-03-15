@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rastreador da ISS</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0f1e;
+      font-family: 'Courier New', monospace;
+      color: #e0e8ff;
+    }
+
+    header {
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(100, 160, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #7eb8ff;
+    }
+
+    header .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #7eb8ff;
+      box-shadow: 0 0 8px #7eb8ff;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    #map {
+      width: 100%;
+      height: calc(100vh - 57px); /* ocupa o restante da tela */
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="dot"></div>
+    <h1>ISS Tracker</h1>
+  </header>
+
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Inicializa o mapa centrado no mundo (lat 20, lng 0) com zoom 2
+    const map = L.map('map', {
+      center: [20, 0],
+      zoom: 2,
+      minZoom: 1,
+      maxBounds: [[-90, -180], [90, 180]], // impede arrastar para fora do mundo
+      maxBoundsViscosity: 1.0
+    });
+
+    // Camada de tiles: OpenStreetMap
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      noWrap: true
+    }).addTo(map);
+  </script>
+
+  <script src="./scripts.js"></script>
+</body>
+</html>
